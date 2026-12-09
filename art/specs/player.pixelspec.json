@@ -1,0 +1,68 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "player",
+  "canvas": [18, 22],
+  "anchor_px": [9, 21],
+  "palette": {
+    "k": "#0d0b1a",
+    "h": "#5a3a2a",
+    "H": "#7a5236",
+    "f": "#e8b796",
+    "e": "#1a1420",
+    "c": "#3b3a63",
+    "C": "#5d5b8f",
+    "s": "#c8a24a",
+    "m": "#8a6a3a",
+    "L": "#ffb84a",
+    "l": "#ffe9a8",
+    "b": "#2a2030",
+    "B": "#463650"
+  },
+  "poses": {
+    "legs_a": [
+      "...cc...cc",
+      "...bb...bb",
+      "...bbB..bbB"
+    ],
+    "legs_b": [
+      "....cc.cc",
+      "....bb.bb",
+      "....bbBbbB"
+    ],
+    "legs_c": [
+      "..cc....cc",
+      "..bb.....bb",
+      "..bbB....bbB"
+    ]
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "layers": [
+    {"name": "body", "z": 0, "origin": [1, 1], "rows": [
+      ".....hhhhh",
+      "....hHHHHHh",
+      "..hhhhhhhhhhh",
+      "....cffffffc",
+      "....cfeffefc",
+      "....cffffffc",
+      "...cCCcsscCCc",
+      "..cCCccsscCCcc",
+      "..cCcccccccCcm",
+      "..cCcccccccCmLm",
+      "..cCcccccccC.LlL",
+      "..cCcccccccC.LlL",
+      "..cCcccccccC..L",
+      "..ccCcccccCc",
+      "...cccccccc",
+      "...cccccccc"
+    ]},
+    {"name": "legs", "z": 1, "origin": [1, 17], "rows": "legs_a"}
+  ],
+  "frames": [
+    {"name": "idle", "layers": {"legs": {"rows": "legs_a"}}},
+    {"name": "walk1", "layers": {"legs": {"rows": "legs_b"}, "body": {"dy": 0}}},
+    {"name": "walk2", "layers": {"legs": {"rows": "legs_c"}}}
+  ],
+  "clips": {
+    "walk": {"frames": ["walk1", "idle", "walk2", "idle"], "duration_ms": 140, "loop": true}
+  }
+}

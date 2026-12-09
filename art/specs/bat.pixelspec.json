@@ -1,0 +1,43 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "bat",
+  "canvas": [20, 14],
+  "anchor_px": [10, 13],
+  "palette": {
+    "k": "#0d0b1a",
+    "p": "#4a2e6a",
+    "P": "#7a4ea8",
+    "r": "#ff3d7f"
+  },
+  "poses": {
+    "up": [
+      "p................p",
+      "pp..............pp",
+      "pPp....p..p....pPp",
+      "pPPp...pppp...pPPp",
+      ".pPPpppprpprpppPPp",
+      "..pPPpppppppppPPp",
+      "....pp.pppp.pp",
+      ".......p..p"
+    ],
+    "down": [
+      "",
+      "",
+      ".......p..p",
+      ".......pppp",
+      "...pppppprpprppp",
+      ".pPPPpppppppppPPPp",
+      "pPPp..pppppp..pPPp",
+      "pPp....p..p....pPp",
+      "pp..............pp"
+    ]
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "layers": [
+    {"name": "body", "z": 0, "origin": [1, 1], "rows": "up"}
+  ],
+  "frames": [
+    {"name": "up", "layers": {"body": {"rows": "up"}}},
+    {"name": "down", "layers": {"body": {"rows": "down"}}}
+  ]
+}

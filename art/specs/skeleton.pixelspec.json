@@ -1,0 +1,38 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "skeleton",
+  "canvas": [18, 18],
+  "anchor_px": [9, 17],
+  "palette": {
+    "k": "#0d0b1a",
+    "w": "#e6e0c8",
+    "W": "#a8a08a",
+    "e": "#4dffc3",
+    "d": "#3a3550"
+  },
+  "poses": {
+    "legs_a": [".....w...w", ".....w...w", "....ww...ww"],
+    "legs_b": ["......w.w", "......w..w", ".....ww..ww"]
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "layers": [
+    {"name": "body", "z": 0, "origin": [1, 1], "rows": [
+      ".....wwwww",
+      "....wwwwwww",
+      "....weewwee",
+      "....wWwwwWw",
+      ".....wdwdw",
+      "......www",
+      "...wwWwwwWww",
+      "..w.wWwdwWw.w",
+      "..w..WwdwW..w",
+      ".....wWwWw",
+      "......www"
+    ]},
+    {"name": "legs", "z": 1, "origin": [1, 12], "rows": "legs_a"}
+  ],
+  "frames": [
+    {"name": "a", "layers": {"legs": {"rows": "legs_a"}}},
+    {"name": "b", "layers": {"legs": {"rows": "legs_b"}, "body": {"dy": 1}}}
+  ]
+}

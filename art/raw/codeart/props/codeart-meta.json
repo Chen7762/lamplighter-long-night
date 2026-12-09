@@ -1,0 +1,135 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "6be757f484fb90df4a689d6ee1021f223b37e605e29f226243000bb3b82d7cd1",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#08060f",
+      "s": "#5c5c6b",
+      "S": "#7d7d8c",
+      "d": "#2c2c38",
+      "m": "#2f4a2a"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/props.png",
+      "sha256": "d2faf1726d60c2c7c5a665fdfff61077bb43361b5ab810f1ddebb0516ac2bd45",
+      "bytes": 213
+    },
+    {
+      "path": "preview-x6.png",
+      "sha256": "dfe3a9ad7b59e428901ec919cc7936ff110ac3df25b74cecf9a74e73e422daa8",
+      "bytes": 452
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 0,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/props.pixelspec.json",
+        "sha256": "6be757f484fb90df4a689d6ee1021f223b37e605e29f226243000bb3b82d7cd1",
+        "bytes": 729
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/props.png",
+        "sha256": "d2faf1726d60c2c7c5a665fdfff61077bb43361b5ab810f1ddebb0516ac2bd45",
+        "bytes": 213
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/props.png",
+        "variant": "base",
+        "frame": "props",
+        "visible": 224,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 9,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          1,
+          0,
+          17,
+          19
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "props",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      20,
+      22
+    ],
+    "anchor_px": [
+      10,
+      21
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/props.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x6.png",
+      "scale": 6,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

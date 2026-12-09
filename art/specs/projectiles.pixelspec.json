@@ -1,0 +1,55 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "projectiles",
+  "canvas": [12, 14],
+  "anchor_px": [6, 13],
+  "palette": {
+    "k": "#2a1408",
+    "K": "#3a0a20",
+    "o": "#ff8a2a",
+    "A": "#ffb84a",
+    "l": "#ffe9a8",
+    "W": "#fffbe6",
+    "c": "#f0e6d0",
+    "C": "#c8b89a",
+    "r": "#ff3d7f",
+    "R": "#ff9ac0"
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "layers": [
+    {"name": "ember", "z": 0, "origin": [3, 4], "rows": [
+      "..oo",
+      ".oAAo",
+      "oAllAo",
+      "oAlWAo",
+      ".oAAo",
+      "..oo"
+    ]},
+    {"name": "candle", "z": 0, "origin": [3, 1], "rows": [
+      "..o",
+      ".oAo",
+      ".olo",
+      "..A",
+      ".cCc",
+      ".ccC",
+      ".ccC",
+      ".ccC",
+      ".ccC",
+      "CCCCC"
+    ], "hidden": true},
+    {"name": "soul", "z": 0, "origin": [2, 3], "rows": [
+      "..rrrr",
+      ".rRRRrr",
+      "rRWRrrr",
+      "rRRRrrr",
+      "rrrrrrr",
+      ".rrrrr",
+      "..rrr"
+    ], "hidden": true}
+  ],
+  "frames": [
+    {"name": "ember", "layers": {"ember": {}, "candle": {"hidden": true}, "soul": {"hidden": true}}},
+    {"name": "candle", "layers": {"ember": {"hidden": true}, "candle": {"hidden": false}, "soul": {"hidden": true}}},
+    {"name": "soul", "layers": {"ember": {"hidden": true}, "candle": {"hidden": true}, "soul": {"hidden": false}}}
+  ]
+}

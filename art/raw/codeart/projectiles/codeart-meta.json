@@ -1,0 +1,206 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "4b2b008fc9cd951ded7240dc1b6c54953878634efe6509ccfe6483aae527e267",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#2a1408",
+      "K": "#3a0a20",
+      "o": "#ff8a2a",
+      "A": "#ffb84a",
+      "l": "#ffe9a8",
+      "W": "#fffbe6",
+      "c": "#f0e6d0",
+      "C": "#c8b89a",
+      "r": "#ff3d7f",
+      "R": "#ff9ac0"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/ember.png",
+      "sha256": "4aa34650b5c6c556c465ee8b9af167890a201819ea49a8baa85e7688023c6b92",
+      "bytes": 154
+    },
+    {
+      "path": "base/frames/candle.png",
+      "sha256": "ee7b5f4b79ac5cdbf67b67a6bca0d5e460e8980ca2b583c9a13e07a0db102026",
+      "bytes": 179
+    },
+    {
+      "path": "base/frames/soul.png",
+      "sha256": "42942ae9ec9c0040b091bee61f5729f173cf1e69e2385f8bfb6a7b7416cfe7f4",
+      "bytes": 162
+    },
+    {
+      "path": "preview-x6.png",
+      "sha256": "e94d12fe0d732b06cd85a7b1d6e8550089ef88eb1f2306de55629007887e14f2",
+      "bytes": 587
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 0,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/projectiles.pixelspec.json",
+        "sha256": "4b2b008fc9cd951ded7240dc1b6c54953878634efe6509ccfe6483aae527e267",
+        "bytes": 1320
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/ember.png",
+        "sha256": "4aa34650b5c6c556c465ee8b9af167890a201819ea49a8baa85e7688023c6b92",
+        "bytes": 154
+      },
+      {
+        "path": "base/frames/candle.png",
+        "sha256": "ee7b5f4b79ac5cdbf67b67a6bca0d5e460e8980ca2b583c9a13e07a0db102026",
+        "bytes": 179
+      },
+      {
+        "path": "base/frames/soul.png",
+        "sha256": "42942ae9ec9c0040b091bee61f5729f173cf1e69e2385f8bfb6a7b7416cfe7f4",
+        "bytes": 162
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/ember.png",
+        "variant": "base",
+        "frame": "ember",
+        "visible": 40,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 13,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          3,
+          10,
+          11
+        ]
+      },
+      {
+        "file": "base/frames/candle.png",
+        "variant": "base",
+        "frame": "candle",
+        "visible": 54,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 6,
+        "orphans": 13,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          0,
+          9,
+          12
+        ]
+      },
+      {
+        "file": "base/frames/soul.png",
+        "variant": "base",
+        "frame": "soul",
+        "visible": 60,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 9,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          1,
+          2,
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "projectiles",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      12,
+      14
+    ],
+    "anchor_px": [
+      6,
+      13
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": 0,
+        "name": "ember",
+        "file": "frames/ember.png"
+      },
+      {
+        "index": 1,
+        "name": "candle",
+        "file": "frames/candle.png"
+      },
+      {
+        "index": 2,
+        "name": "soul",
+        "file": "frames/soul.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x6.png",
+      "scale": 6,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

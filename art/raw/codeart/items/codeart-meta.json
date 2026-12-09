@@ -1,0 +1,172 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "f61908061067a5921de2ae8def76fc7a815d608fd3fed9644482d72a3e7cc49c",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d0b1a",
+      "a": "#c87a1a",
+      "A": "#ffb84a",
+      "l": "#ffe9a8",
+      "g": "#a8e0ff",
+      "w": "#8a6a3a",
+      "x": "#2a8ab0",
+      "X": "#5ad8ff",
+      "Y": "#e6fbff"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/oil.png",
+      "sha256": "703bc3aef454ce73edf9cb1d94874b441fde07c222486bc7dce7677d1a7d4d52",
+      "bytes": 212
+    },
+    {
+      "path": "base/frames/gem.png",
+      "sha256": "fbebfcaefd925c6cde9cbbb8d69e7461454a0a4b67289bbd417ab3073e05d1ad",
+      "bytes": 160
+    },
+    {
+      "path": "preview-x6.png",
+      "sha256": "03685ff73602afcc96e47ff75fa52685356309da3cf2dda5faa3e3f1db66ebf8",
+      "bytes": 548
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 0,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/items.pixelspec.json",
+        "sha256": "f61908061067a5921de2ae8def76fc7a815d608fd3fed9644482d72a3e7cc49c",
+        "bytes": 986
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/oil.png",
+        "sha256": "703bc3aef454ce73edf9cb1d94874b441fde07c222486bc7dce7677d1a7d4d52",
+        "bytes": 212
+      },
+      {
+        "path": "base/frames/gem.png",
+        "sha256": "fbebfcaefd925c6cde9cbbb8d69e7461454a0a4b67289bbd417ab3073e05d1ad",
+        "bytes": 160
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/oil.png",
+        "variant": "base",
+        "frame": "oil",
+        "visible": 92,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 6,
+        "orphans": 13,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          0,
+          12,
+          13
+        ]
+      },
+      {
+        "file": "base/frames/gem.png",
+        "variant": "base",
+        "frame": "gem",
+        "visible": 41,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 21,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          2,
+          11,
+          11
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "items",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      14,
+      16
+    ],
+    "anchor_px": [
+      7,
+      15
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": 0,
+        "name": "oil",
+        "file": "frames/oil.png"
+      },
+      {
+        "index": 1,
+        "name": "gem",
+        "file": "frames/gem.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x6.png",
+      "scale": 6,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

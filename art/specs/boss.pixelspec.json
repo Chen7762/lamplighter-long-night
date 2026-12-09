@@ -1,0 +1,106 @@
+{
+ "schema": "codeart2d.pixelspec.v1",
+ "name": "boss",
+ "canvas": [
+  38,
+  34
+ ],
+ "anchor_px": [
+  19,
+  33
+ ],
+ "palette": {
+  "k": "#08060f",
+  "d": "#1e1a34",
+  "c": "#352d5a",
+  "C": "#544882",
+  "g": "#4dffc3",
+  "G": "#b8fff0",
+  "b": "#e6e0c8",
+  "B": "#a8a08a"
+ },
+ "poses": {
+  "hem_a": [
+   "...cCcccccccccccccccccccccCc",
+   "...ccccc.cccc.ccccc.cccc.cc",
+   "....ccc...cc...ccc...cc..c",
+   ".....c.....c....c.....c"
+  ],
+  "hem_b": [
+   "...cCcccccccccccccccccccccCc",
+   "....cccc.ccccc.cccc.ccccc.c",
+   ".....cc...ccc...cc...ccc",
+   "......c....c.....c....c"
+  ]
+ },
+ "outline": {
+  "mode": "solid",
+  "color": "k"
+ },
+ "layers": [
+  {
+   "name": "body",
+   "z": 0,
+   "origin": [
+    2,
+    1
+   ],
+   "rows": [
+    "............dddddddd",
+    "..........ddccccccccdd",
+    ".........dccCCCCCCCCccd",
+    "........dcCCccccccccCCcd",
+    "........dcCcddddddddcCcd",
+    ".......dcCcdddddddddddcCcd",
+    ".......dcCcddgGddddGgddcCcd",
+    ".......dcCcddgGddddGgddcCcd",
+    ".......dcCcdddddddddddddcCcd",
+    ".......dcCcddddbbbbbdddcCcd",
+    "........dcCcdddbBbBbdddcCd",
+    "........dcCccdddddddddcCcd",
+    ".......dcCCcccdddddddccCCcd",
+    "......dcCCcccccccccccccCCccd",
+    ".bb..dcCCcccccccccccccccCCccd..bb",
+    "bBbbdcCCccccccgcccgcccccccCCcdbbBb",
+    ".bBbcCCcccccccccgcccccccccccCcbBb",
+    "..bccCcccccccccccccccccccccccCcb",
+    "...ccCcccccccccccccccccccccccCc",
+    "...cCccccccccccccccccccccccccCc",
+    "...cCcccccccccccccccccccccccCc",
+    "...cCcccccccccccccccccccccccCc",
+    "...cCcccccccccccccccccccccccCc",
+    "...cCccccccccccccccccccccccCc",
+    "...cCccccccccccccccccccccccCc",
+    "...cCccccccccccccccccccccccCc",
+    "...cCcccccccccccccccccccccCc"
+   ]
+  },
+  {
+   "name": "hem",
+   "z": 1,
+   "origin": [
+    2,
+    28
+   ],
+   "rows": "hem_a"
+  }
+ ],
+ "frames": [
+  {
+   "name": "a",
+   "layers": {
+    "hem": {
+     "rows": "hem_a"
+    }
+   }
+  },
+  {
+   "name": "b",
+   "layers": {
+    "hem": {
+     "rows": "hem_b"
+    }
+   }
+  }
+ ]
+}

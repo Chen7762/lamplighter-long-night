@@ -1,0 +1,88 @@
+{
+ "schema": "codeart2d.pixelspec.v1",
+ "name": "ghost",
+ "canvas": [
+  18,
+  19
+ ],
+ "anchor_px": [
+  9,
+  18
+ ],
+ "palette": {
+  "k": "#0d1a2a",
+  "g": "#a8f0ff",
+  "G": "#5ec0e0",
+  "D": "#2e6c9a",
+  "e": "#10102a"
+ },
+ "poses": {
+  "tail_a": [
+   "...gGgGGgGGD",
+   "...G..gG..GD",
+   "......G....D"
+  ],
+  "tail_b": [
+   "...ggGgGGgGD",
+   "....gG.GG.D",
+   "....G...G"
+  ]
+ },
+ "outline": {
+  "mode": "solid",
+  "color": "k"
+ },
+ "layers": [
+  {
+   "name": "body",
+   "z": 0,
+   "origin": [
+    1,
+    3
+   ],
+   "rows": [
+    ".....gggggg",
+    "....gggggggg",
+    "...gggggggggG",
+    "...ggeeggeegG",
+    "...ggeeggeegG",
+    "...gggggggggG",
+    "...gggeeegggG",
+    "...gggggggggG",
+    "...ggggggggGG",
+    "...gggggggGGG",
+    "...ggggggGGGD"
+   ]
+  },
+  {
+   "name": "tail",
+   "z": 1,
+   "origin": [
+    1,
+    14
+   ],
+   "rows": "tail_a"
+  }
+ ],
+ "frames": [
+  {
+   "name": "a",
+   "layers": {
+    "tail": {
+     "rows": "tail_a"
+    }
+   }
+  },
+  {
+   "name": "b",
+   "layers": {
+    "tail": {
+     "rows": "tail_b"
+    },
+    "body": {
+     "dy": -1
+    }
+   }
+  }
+ ]
+}

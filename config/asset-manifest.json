@@ -1,0 +1,406 @@
+{
+ "_note": "All paths exist (checked by the generating script).",
+ "assets": [
+  {
+   "id": "player_idle",
+   "category": "player/projectile",
+   "path": "public/assets/sprites/player_idle.png",
+   "sourceSize": [
+    18,
+    22
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    44
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "player_walk1",
+   "category": "player/projectile",
+   "path": "public/assets/sprites/player_walk1.png",
+   "sourceSize": [
+    18,
+    22
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    44
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "player_walk2",
+   "category": "player/projectile",
+   "path": "public/assets/sprites/player_walk2.png",
+   "sourceSize": [
+    18,
+    22
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    44
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "proj_candle",
+   "category": "player/projectile",
+   "path": "public/assets/sprites/proj_candle.png",
+   "sourceSize": [
+    12,
+    14
+   ],
+   "status": "done",
+   "displaySize": [
+    24,
+    28
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "proj_ember",
+   "category": "player/projectile",
+   "path": "public/assets/sprites/proj_ember.png",
+   "sourceSize": [
+    12,
+    14
+   ],
+   "status": "done",
+   "displaySize": [
+    24,
+    28
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "proj_soul",
+   "category": "player/projectile",
+   "path": "public/assets/sprites/proj_soul.png",
+   "sourceSize": [
+    12,
+    14
+   ],
+   "status": "done",
+   "displaySize": [
+    24,
+    28
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "bat_down",
+   "category": "enemy",
+   "path": "public/assets/enemies/bat_down.png",
+   "sourceSize": [
+    20,
+    14
+   ],
+   "status": "done",
+   "displaySize": [
+    40,
+    28
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "bat_up",
+   "category": "enemy",
+   "path": "public/assets/enemies/bat_up.png",
+   "sourceSize": [
+    20,
+    14
+   ],
+   "status": "done",
+   "displaySize": [
+    40,
+    28
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "ghost_a",
+   "category": "enemy",
+   "path": "public/assets/enemies/ghost_a.png",
+   "sourceSize": [
+    18,
+    19
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    38
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "ghost_b",
+   "category": "enemy",
+   "path": "public/assets/enemies/ghost_b.png",
+   "sourceSize": [
+    18,
+    19
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    38
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "skeleton_a",
+   "category": "enemy",
+   "path": "public/assets/enemies/skeleton_a.png",
+   "sourceSize": [
+    18,
+    18
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    36
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "skeleton_b",
+   "category": "enemy",
+   "path": "public/assets/enemies/skeleton_b.png",
+   "sourceSize": [
+    18,
+    18
+   ],
+   "status": "done",
+   "displaySize": [
+    36,
+    36
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "boss_a",
+   "category": "boss",
+   "path": "public/assets/bosses/boss_a.png",
+   "sourceSize": [
+    38,
+    34
+   ],
+   "status": "done",
+   "displaySize": [
+    114,
+    102
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "boss_b",
+   "category": "boss",
+   "path": "public/assets/bosses/boss_b.png",
+   "sourceSize": [
+    38,
+    34
+   ],
+   "status": "done",
+   "displaySize": [
+    114,
+    102
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "ground",
+   "category": "background",
+   "path": "public/assets/backgrounds/ground.png",
+   "sourceSize": [
+    64,
+    64
+   ],
+   "status": "done",
+   "displaySize": [
+    128,
+    128
+   ],
+   "load": "this.load.image",
+   "art_source": "code (Python seeded noise)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "tombstone",
+   "category": "background",
+   "path": "public/assets/backgrounds/tombstone.png",
+   "sourceSize": [
+    20,
+    22
+   ],
+   "status": "done",
+   "displaySize": [
+    40,
+    44
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "gem",
+   "category": "item",
+   "path": "public/assets/items/gem.png",
+   "sourceSize": [
+    14,
+    16
+   ],
+   "status": "done",
+   "displaySize": [
+    28,
+    32
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "oil",
+   "category": "item",
+   "path": "public/assets/items/oil.png",
+   "sourceSize": [
+    14,
+    16
+   ],
+   "status": "done",
+   "displaySize": [
+    28,
+    32
+   ],
+   "load": "this.load.image",
+   "art_source": "code (codeart2d PixelSpec)",
+   "usedIn": "Boot/Menu/Game scenes"
+  },
+  {
+   "id": "collect-burst",
+   "category": "vfx",
+   "path": "public/assets/vfx/collect-burst.png",
+   "sourceSize": [
+    672,
+    540
+   ],
+   "status": "done",
+   "frameSize": [
+    112,
+    108
+   ],
+   "frames": 28,
+   "fps": 20,
+   "load": "this.load.atlas (Aseprite-style JSON array)",
+   "art_source": "pixelfx",
+   "usedIn": "GameScene.playFx"
+  },
+  {
+   "id": "hit-spark",
+   "category": "vfx",
+   "path": "public/assets/vfx/hit-spark.png",
+   "sourceSize": [
+    408,
+    400
+   ],
+   "status": "done",
+   "frameSize": [
+    136,
+    80
+   ],
+   "frames": 13,
+   "fps": 24,
+   "load": "this.load.atlas (Aseprite-style JSON array)",
+   "art_source": "pixelfx",
+   "usedIn": "GameScene.playFx"
+  },
+  {
+   "id": "mana-burst",
+   "category": "vfx",
+   "path": "public/assets/vfx/mana-burst.png",
+   "sourceSize": [
+    1248,
+    1050
+   ],
+   "status": "done",
+   "frameSize": [
+    208,
+    150
+   ],
+   "frames": 37,
+   "fps": 20,
+   "load": "this.load.atlas (Aseprite-style JSON array)",
+   "art_source": "pixelfx",
+   "usedIn": "GameScene.playFx"
+  },
+  {
+   "id": "plasma-explosion",
+   "category": "vfx",
+   "path": "public/assets/vfx/plasma-explosion.png",
+   "sourceSize": [
+    1344,
+    1200
+   ],
+   "status": "done",
+   "frameSize": [
+    224,
+    200
+   ],
+   "frames": 35,
+   "fps": 20,
+   "load": "this.load.atlas (Aseprite-style JSON array)",
+   "art_source": "pixelfx",
+   "usedIn": "GameScene.playFx"
+  },
+  {
+   "id": "poof",
+   "category": "vfx",
+   "path": "public/assets/vfx/poof.png",
+   "sourceSize": [
+    672,
+    552
+   ],
+   "status": "done",
+   "frameSize": [
+    112,
+    92
+   ],
+   "frames": 33,
+   "fps": 20,
+   "load": "this.load.atlas (Aseprite-style JSON array)",
+   "art_source": "pixelfx",
+   "usedIn": "GameScene.playFx"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "props",
+  "canvas": [20, 22],
+  "anchor_px": [10, 21],
+  "palette": {
+    "k": "#08060f",
+    "s": "#5c5c6b",
+    "S": "#7d7d8c",
+    "d": "#2c2c38",
+    "m": "#2f4a2a"
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "layers": [
+    {"name": "stone", "z": 0, "origin": [2, 1], "rows": [
+      "....ssssss",
+      "...sSSSSSss",
+      "..sSSsssssss",
+      "..sSsssssssd",
+      "..sSsddddssd",
+      "..sSsssssssd",
+      "..sSssdddssd",
+      "..sSsssssssd",
+      "..sSsddddssd",
+      "..sSsssssssd",
+      "..sSsssssssd",
+      "..sSsssssssd",
+      "..sSsssssssd",
+      "..sSsssssssd",
+      "..sssssssssd",
+      ".mmsssssssddm",
+      "mmmmmmmmmmmmmm"
+    ]}
+  ]
+}

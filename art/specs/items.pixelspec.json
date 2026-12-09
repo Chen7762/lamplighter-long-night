@@ -1,0 +1,46 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "items",
+  "canvas": [14, 16],
+  "anchor_px": [7, 15],
+  "palette": {
+    "k": "#0d0b1a",
+    "a": "#c87a1a",
+    "A": "#ffb84a",
+    "l": "#ffe9a8",
+    "g": "#a8e0ff",
+    "w": "#8a6a3a",
+    "x": "#2a8ab0",
+    "X": "#5ad8ff",
+    "Y": "#e6fbff"
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "layers": [
+    {"name": "oil", "z": 0, "origin": [2, 1], "rows": [
+      "....ww",
+      "....ww",
+      "...gggg",
+      "..gAAAAg",
+      ".gAllAAAg",
+      ".gAlAAAAg",
+      ".gAAAAAag",
+      ".gAAAAaag",
+      ".gaAAaaag",
+      "..gaaaag",
+      "...gggg"
+    ]},
+    {"name": "gem", "z": 0, "origin": [3, 3], "rows": [
+      "...X",
+      "..XYX",
+      ".XYXXx",
+      "XXXXxxx",
+      ".xXxxx",
+      "..xxx",
+      "...x"
+    ], "hidden": true}
+  ],
+  "frames": [
+    {"name": "oil", "layers": {"oil": {}, "gem": {"hidden": true}}},
+    {"name": "gem", "layers": {"oil": {"hidden": true}, "gem": {"hidden": false}}}
+  ]
+}

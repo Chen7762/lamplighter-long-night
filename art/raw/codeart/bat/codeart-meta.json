@@ -1,0 +1,167 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "7cf5dc7a75da3ae86b7492ba7f293739032a0f19db0ca91eac54a0f108e6351b",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#0d0b1a",
+      "p": "#4a2e6a",
+      "P": "#7a4ea8",
+      "r": "#ff3d7f"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/up.png",
+      "sha256": "de87ef567efc5e4638d01381f333d0781f434bc9ff2e3e6e5356a884a9c55aab",
+      "bytes": 246
+    },
+    {
+      "path": "base/frames/down.png",
+      "sha256": "77da4eb96fa17c76b54358caa818a67d8c5e8b173bf531db864e5502165b0142",
+      "bytes": 220
+    },
+    {
+      "path": "preview-x6.png",
+      "sha256": "fbe839841e678ad1f51d42a58bd65deee350084f39e6d2053f791fbfa207efa6",
+      "bytes": 601
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 4,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../specs/bat.pixelspec.json",
+        "sha256": "7cf5dc7a75da3ae86b7492ba7f293739032a0f19db0ca91eac54a0f108e6351b",
+        "bytes": 931
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/up.png",
+        "sha256": "de87ef567efc5e4638d01381f333d0781f434bc9ff2e3e6e5356a884a9c55aab",
+        "bytes": 246
+      },
+      {
+        "path": "base/frames/down.png",
+        "sha256": "77da4eb96fa17c76b54358caa818a67d8c5e8b173bf531db864e5502165b0142",
+        "bytes": 220
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.7.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/up.png",
+        "variant": "base",
+        "frame": "up",
+        "visible": 117,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 23,
+        "l_corners": 4,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          0,
+          20,
+          10
+        ]
+      },
+      {
+        "file": "base/frames/down.png",
+        "variant": "base",
+        "frame": "down",
+        "visible": 107,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 18,
+        "l_corners": 2,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          2,
+          20,
+          11
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "bat",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      20,
+      14
+    ],
+    "anchor_px": [
+      10,
+      13
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": 0,
+        "name": "up",
+        "file": "frames/up.png"
+      },
+      {
+        "index": 1,
+        "name": "down",
+        "file": "frames/down.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x6.png",
+      "scale": 6,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}
