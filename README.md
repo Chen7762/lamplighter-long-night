@@ -2,6 +2,9 @@
 
 永夜降臨墓園。提著燈，守到天亮。
 
+- **線上遊玩：** https://chen7762.github.io/lamplighter-long-night/
+- **原始碼：** https://github.com/Chen7762/lamplighter-long-night
+
 倖存者類型（Survivors-like）2D 動作遊戲 Demo，以 Phaser 3 + Vite 製作，依 `AGENT.md` 的規格驅動流程開發。
 
 ## 玩法
