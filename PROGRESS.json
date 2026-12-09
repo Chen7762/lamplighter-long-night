@@ -25,10 +25,12 @@
     "feature": "光圈機制",
     "difficulty": "5 分鐘平衡型",
     "gdd": "採用推薦方案",
-    "artBible": "採用推薦方案"
+    "artBible": "採用推薦方案",
+    "audio": "加入程式合成音效與背景音樂（開發者 2026-12-09 要求）"
   },
   "pendingApprovals": [
-    "開發者遊玩回饋（PLAYTEST.md）"
+    "開發者遊玩回饋（PLAYTEST.md）",
+    "音效與音樂試聽回饋"
   ],
   "approvedDocuments": [
     "GDD.md",
@@ -40,13 +42,12 @@
     "無 ImageGen 路線（已以 codeart2d 替代）"
   ],
   "deferredTasks": [
-    "音效與配樂",
     "人類完整通關驗證難度"
   ],
   "knownLimitations": [
-    "無音效",
     "僅鍵盤",
-    "Boss 以快轉測試"
+    "Boss 以快轉測試",
+    "音效聽感未經人耳驗證"
   ],
   "status": "completed_with_limitations",
   "delivery": {

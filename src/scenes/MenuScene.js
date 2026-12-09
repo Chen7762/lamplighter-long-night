@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { FONT, COLORS } from "../config.js";
+import { audio } from "../audio.js";
 
 export default class MenuScene extends Phaser.Scene {
   constructor() {
@@ -27,7 +28,7 @@ export default class MenuScene extends Phaser.Scene {
       "燈油會慢慢燒完：撿琥珀色燈油瓶讓光圈變大",
       "敵人在光圈內會變慢　撿藍色魂晶升級，三選一強化",
       "撐到第 4 分鐘，擊敗「墓園巨靈」迎接天亮",
-      "ESC 暫停　　升級時按 1 / 2 / 3 或點擊選擇",
+      "ESC 暫停　M 靜音　升級時按 1 / 2 / 3 或點擊選擇",
     ];
     this.add
       .text(W / 2, H * 0.66, help.join("\n"), { fontFamily: FONT, fontSize: "16px", color: COLORS.text, align: "center", lineSpacing: 8 })
@@ -44,6 +45,8 @@ export default class MenuScene extends Phaser.Scene {
       .setOrigin(1, 1);
 
     const start = () => {
+      audio.unlock();
+      audio.play("start");
       this.scene.start("Game");
     };
     btn.on("pointerdown", start);

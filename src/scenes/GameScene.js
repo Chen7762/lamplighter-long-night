@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { B, SPRITE_SCALE, BOSS_SCALE, xpToNext } from "../config.js";
+import { audio } from "../audio.js";
 
 const W = B.weapons;
 const ENEMY_ANIM = { skeleton: "skeleton-walk", ghost: "ghost-float", bat: "bat-flap" };
@@ -88,8 +89,12 @@ export default class GameScene extends Phaser.Scene {
     this.lightStamp = this.make.image({ key: "light", add: false });
 
     // input
-    this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,ESC");
+    this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,ESC,M");
     this.keys.ESC.on("down", () => this.togglePause());
+    this.keys.M.on("down", () => this.bus.emit("mute", audio.toggleMute()));
+    audio.unlock();
+    audio.startMusic("calm");
+    this.lowOilWarned = false;
 
     this.bus = new Phaser.Events.EventEmitter();
     this.scene.launch("UI");
@@ -139,6 +144,10 @@ export default class GameScene extends Phaser.Scene {
   updateLight(dt) {
     const L = B.light;
     this.oil = Math.max(0, this.oil - (L.drainPerSec * this.stats.drainMult * dt) / 1000);
+    if (this.oil < 20 && !this.lowOilWarned) {
+      this.lowOilWarned = true;
+      audio.play("lowOil");
+    }
     const target = (L.minRadius + (L.maxRadius - L.minRadius) * (this.oil / L.maxOil)) * this.stats.radiusMult;
     this.lightRadius += (target - this.lightRadius) * 0.1;
     this.glow.setPosition(this.player.x, this.player.y).setScale((this.lightRadius * 2.4) / 256);
@@ -281,6 +290,7 @@ export default class GameScene extends Phaser.Scene {
     this.kills++;
     this.score += B.enemies[e.kind].score;
     this.playFx("poof", e.x, e.y, 0.6, 1.6);
+    audio.play("death");
     const g = this.gems.create(e.x, e.y, "gem").setScale(SPRITE_SCALE).setDepth(5001);
     g.value = B.enemies[e.kind].xp;
     if (Math.random() < B.light.oilDropChance) this.dropOil(e.x + 10, e.y);
@@ -296,6 +306,7 @@ export default class GameScene extends Phaser.Scene {
       if (targets.length) {
         this.weaponTimers.ember = now;
         targets.forEach((t) => this.fireBolt(t, eLv));
+        audio.play("shoot");
       }
     }
 
@@ -317,6 +328,7 @@ export default class GameScene extends Phaser.Scene {
         for (const c of this.candles) {
           if (Phaser.Math.Distance.Between(c.x, c.y, e.x, e.y) < hitR + er) {
             e.lastCandleHit = now;
+            audio.play("candle");
             this.damageEnemy(e, W.candles.damage[cLv - 1], this.player.x, this.player.y, 160);
             break;
           }
@@ -329,6 +341,7 @@ export default class GameScene extends Phaser.Scene {
     if (pLv && now - this.weaponTimers.pulse >= W.pulse.cooldownMs[pLv - 1]) {
       this.weaponTimers.pulse = now;
       const R = W.pulse.radius[pLv - 1];
+      audio.play("pulse");
       this.playFx("mana-burst", this.player.x, this.player.y + 30, (R * 2) / 208, 1.4);
       const ring = this.add.circle(this.player.x, this.player.y, 10, 0xffe9a8, 0).setStrokeStyle(3, 0xffd84a, 0.9).setDepth(5003);
       this.tweens.add({ targets: ring, radius: R, alpha: 0, duration: 380, ease: "Cubic.easeOut", onComplete: () => ring.destroy() });
@@ -371,6 +384,7 @@ export default class GameScene extends Phaser.Scene {
     if (!bolt.active || bolt.hitSet.has(enemy)) return;
     bolt.hitSet.add(enemy);
     this.playFx("hit-spark", enemy.x, enemy.y, 0.5, 1.5, Math.atan2(bolt.body.velocity.y, bolt.body.velocity.x));
+    audio.play("hit");
     this.damageEnemy(enemy, bolt.damage, bolt.x, bolt.y);
     if (bolt.pierce-- <= 0) bolt.destroy();
   }
@@ -384,6 +398,7 @@ export default class GameScene extends Phaser.Scene {
       const d = Phaser.Math.Distance.Between(px, py, g.x, g.y);
       if (d < pr) this.physics.moveToObject(g, this.player, 380);
       if (d < 16) {
+        audio.play("gem");
         this.addXp(g.value);
         g.destroy();
       }
@@ -391,6 +406,8 @@ export default class GameScene extends Phaser.Scene {
     this.oils.getChildren().slice().forEach((o) => {
       if (Phaser.Math.Distance.Between(px, py, o.x, o.y) < 26) {
         this.oil = Math.min(B.light.maxOil, this.oil + B.light.oilPickupAmount);
+        audio.play("oil");
+        this.lowOilWarned = false;
         this.playFx("collect-burst", o.x, o.y, 0.6, 1.4);
         o.destroy();
         this.emitHud();
@@ -405,6 +422,7 @@ export default class GameScene extends Phaser.Scene {
       this.level++;
       this.xpNext = xpToNext(this.level);
       this.playFx("collect-burst", this.player.x, this.player.y, 1.2, 1);
+      audio.play("levelUp");
       this.openLevelUp();
     }
   }
@@ -443,6 +461,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   applyUpgrade(opt) {
+    audio.play("select");
     if (opt.type === "weapon") {
       this.weapons[opt.id] = opt.lv;
     } else {
@@ -479,6 +498,8 @@ export default class GameScene extends Phaser.Scene {
     this.boss = b;
     this.cameras.main.shake(400, 0.006);
     this.bus.emit("boss-appear");
+    audio.play("bossAppear");
+    audio.setMusicMode("boss");
   }
 
   enterBossPhase2() {
@@ -487,6 +508,7 @@ export default class GameScene extends Phaser.Scene {
     this.time.delayedCall(200, () => this.boss?.active && this.boss.clearTint());
     this.cameras.main.shake(300, 0.008);
     this.bus.emit("banner", "巨靈暴怒了！");
+    audio.play("bossRage");
   }
 
   updateBoss(now) {
@@ -502,6 +524,7 @@ export default class GameScene extends Phaser.Scene {
       b.nextDash = now + BB.dashEveryMs;
       b.dashUntil = now + BB.dashMs;
       b.setTintFill(0xff3d7f);
+      audio.play("bossDash");
       this.time.delayedCall(250, () => {
         if (!b.active) return;
         b.clearTint();
@@ -517,6 +540,7 @@ export default class GameScene extends Phaser.Scene {
     if (now >= b.nextRing) {
       b.nextRing = now + BB.ringEveryMs * (b.phase2 ? 0.8 : 1);
       const n = b.phase2 ? BB.phase2RingBullets : BB.ringBullets;
+      audio.play("bossShot");
       const off = Math.random() * Math.PI;
       for (let i = 0; i < n; i++) {
         const ang = off + (i / n) * Math.PI * 2;
@@ -533,6 +557,7 @@ export default class GameScene extends Phaser.Scene {
         this.spawnEnemy("skeleton", { x: b.x + Math.cos(ang) * 70, y: b.y + Math.sin(ang) * 70 });
       }
       this.playFx("poof", b.x, b.y + 40, 1.2, 1);
+      audio.play("bossSummon");
     }
     this.enemyBullets.getChildren().slice().forEach((s) => now > s.dieAt && s.destroy());
   }
@@ -541,6 +566,7 @@ export default class GameScene extends Phaser.Scene {
     const b = this.boss;
     this.score += B.boss.score;
     this.kills++;
+    audio.play("bossDeath");
     this.playFx("plasma-explosion", b.x, b.y + 30, 1.6, 0.8);
     this.cameras.main.shake(700, 0.012);
     this.cameras.main.flash(500, 255, 233, 168);
@@ -558,6 +584,7 @@ export default class GameScene extends Phaser.Scene {
     this.player.setTintFill(0xff3d7f);
     this.time.delayedCall(90, () => this.player.clearTint());
     this.bus.emit("hurt");
+    audio.play("hurt");
     this.emitHud();
     if (this.stats.hp <= 0) {
       this.stats.hp = 0;
@@ -571,6 +598,8 @@ export default class GameScene extends Phaser.Scene {
     this.physics.pause();
     this.player.anims.stop();
     if (victory) this.tweens.add({ targets: this.dark, alpha: 0, duration: 1500 }); // dawn breaks
+    audio.stopMusic();
+    audio.play(victory ? "victory" : "defeat");
     const timeScore = Math.floor(this.elapsed / 1000) * 2;
     const total = this.score + timeScore;
     const g = B.grades;
@@ -580,6 +609,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   restart() {
+    audio.stopMusic();
     this.scene.stop("UI");
     this.scene.restart();
   }

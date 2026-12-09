@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { FONT, COLORS, B } from "../config.js";
+import { audio } from "../audio.js";
 
 const fmt = (ms) => {
   const s = Math.floor(ms / 1000);
@@ -65,6 +66,10 @@ export default class UIScene extends Phaser.Scene {
     });
     ev.on("pause", (p) => this.showPause(p));
     ev.on("end", (d) => this.showEnd(d));
+    this.muteText = this.add.text(this.scale.width - 10, 60, "", { fontFamily: FONT, fontSize: "12px", color: COLORS.dim }).setOrigin(1, 0).setStroke("#07060d", 4);
+    const showMute = (m) => this.muteText.setText(m ? "靜音中（M）" : "M 靜音");
+    showMute(audio.muted);
+    ev.on("mute", showMute);
 
     this.keys123 = this.input.keyboard.addKeys("ONE,TWO,THREE,R,ENTER");
   }
