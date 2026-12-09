@@ -2,8 +2,22 @@
   "gameType": "倖存者類型 (Survivors-like)",
   "initialScope": "單一墓園地圖、約 5 分鐘、第 4 分鐘 Boss、擊敗即勝利",
   "currentStep": "STEP 13",
-  "currentQuestion": "等待開發者實際遊玩回饋；GitHub 交付",
-  "completedSteps": ["STEP 00", "STEP 01", "STEP 02", "STEP 03", "STEP 04", "STEP 05", "STEP 06", "STEP 07", "STEP 08", "STEP 09", "STEP 10", "STEP 11", "STEP 12"],
+  "currentQuestion": "等待開發者實際遊玩回饋",
+  "completedSteps": [
+    "STEP 00",
+    "STEP 01",
+    "STEP 02",
+    "STEP 03",
+    "STEP 04",
+    "STEP 05",
+    "STEP 06",
+    "STEP 07",
+    "STEP 08",
+    "STEP 09",
+    "STEP 10",
+    "STEP 11",
+    "STEP 12"
+  ],
   "answers": {
     "gameType": "倖存者類型",
     "artRoute": "程式繪製像素美術 + PixelFX",
@@ -13,11 +27,31 @@
     "gdd": "採用推薦方案",
     "artBible": "採用推薦方案"
   },
-  "pendingApprovals": ["開發者遊玩回饋（PLAYTEST.md）"],
-  "approvedDocuments": ["GDD.md", "ART_BIBLE.md"],
+  "pendingApprovals": [
+    "開發者遊玩回饋（PLAYTEST.md）"
+  ],
+  "approvedDocuments": [
+    "GDD.md",
+    "ART_BIBLE.md"
+  ],
   "generatedAssets": "見 config/asset-manifest.json（23 項，全部存在）",
-  "blockers": ["skills 安裝器需 Node>=22.20（已以 git clone 替代）", "無 ImageGen 路線（已以 codeart2d 替代）"],
-  "deferredTasks": ["音效與配樂", "人類完整通關驗證難度"],
-  "knownLimitations": ["無音效", "僅鍵盤", "Boss 以快轉測試"],
-  "status": "completed_with_limitations"
+  "blockers": [
+    "skills 安裝器需 Node>=22.20（已以 git clone 替代）",
+    "無 ImageGen 路線（已以 codeart2d 替代）"
+  ],
+  "deferredTasks": [
+    "音效與配樂",
+    "人類完整通關驗證難度"
+  ],
+  "knownLimitations": [
+    "無音效",
+    "僅鍵盤",
+    "Boss 以快轉測試"
+  ],
+  "status": "completed_with_limitations",
+  "delivery": {
+    "repo": "https://github.com/Chen7762/lamplighter-long-night",
+    "play": "https://chen7762.github.io/lamplighter-long-night/",
+    "verified": "2026-12-09 線上版可開啟並進入遊戲，主控台無錯誤"
+  }
 }
